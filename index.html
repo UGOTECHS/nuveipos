@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>On-Premise Integration — Till POS Integration API v1.3.35</title>
+<title>On-Premise Integration — Till POS Integration API v1.3.36</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <style>
@@ -503,7 +503,7 @@ pre.hljs { border-radius: 6px; font-size: 11.5px; padding: 12px 14px; overflow-x
         <span class="sh-subtitle">Nuvei</span>
       </div>
     </div>
-    <span class="sh-firmware">QA_1.3.35</span>
+    <span class="sh-firmware">QA_1.3.36</span>
   </div>
 
   <div class="nav-group">
@@ -602,9 +602,9 @@ pre.hljs { border-radius: 6px; font-size: 11.5px; padding: 12px 14px; overflow-x
           <li>Host Modes: Direct API Device – App 2 App Inter-Link</li>
         </ul>
         <div class="hero-meta">
-          <span class="hero-badge">API v1.3.35</span>
-          <span class="hero-badge">QA_1.3.35</span>
-          <span class="hero-badge hero-badge-muted">2026-12-02</span>
+          <span class="hero-badge">API v1.3.36</span>
+          <span class="hero-badge">QA_1.3.36</span>
+          <span class="hero-badge hero-badge-muted">2026-12-04</span>
         </div>
         <p class="hero-desc">REST API specification for integrating a third-party POS system with a payment terminal over a local network. Covers all transaction types, receipt options, async mode, and signature approval flow.</p>
       </div>
@@ -2603,13 +2603,13 @@ Content-Length: 1
   <div class="section-container" id="reprint">
     <div class="middle-col">
       <h2 class="section-title">Reprint Receipt</h2>
-      <div class="section-desc"><p>Reprints the receipt of any approved transaction.</p><p>Uses the <code>POST .../reprint</code> endpoint. Use <code>FuncType: "Reprint"</code> in Search Transaction, then submit the last six characters of the selected transaction's <code>szReferenceNumber</code> as the reprint request <code>RRN</code>.</p></div>
+      <div class="section-desc"><p>Reprints the receipt of any approved transaction.</p><p>Uses the <code>POST .../reprint</code> endpoint. Use <code>FuncType: "Reprint"</code> in Search Transaction, then submit the last six characters of the selected transaction's <code>szReferenceNumber</code> as the reprint request <code>RRN</code>.</p><p>To reprint the receipt of the last transaction, send the request without <code>RRN</code> or with <code>"RRN": ""</code>. The terminal reprints the receipt of the last transaction of the request <code>Merchant</code>.</p></div>
       <div class="table-label" id="reprint-request" style="margin-top:20px;">Reprint request fields</div>
       <table class="field-table">
         <thead><tr><th>Field Name</th><th>Type (Max Length)</th><th>M/O</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td class="field-name">Merchant</td><td class="field-type">string(2)</td><td><span class="badge badge-o">O</span></td><td>Merchant to execute the reprint. See <a class="doc-table-ref" href="#ref-req-01">Table REQ-01</a>.</td></tr>
-          <tr><td class="field-name">RRN</td><td class="field-type">string(12)</td><td><span class="badge badge-m">M</span></td><td>Last six characters of the stored retrieval reference number (RRN suffix), matched against the end of the stored RRN. Values shorter than six characters are rejected; the full RRN is also accepted. Native validation rejects an empty value.</td></tr>
+          <tr><td class="field-name">RRN</td><td class="field-type">string(12)</td><td><span class="badge badge-o">O</span></td><td>Last six characters of the stored retrieval reference number (RRN suffix), matched against the end of the stored RRN. Values shorter than six characters are rejected; the full RRN is also accepted. If <code>RRN</code> is missing or <code>""</code>, the terminal reprints the receipt of the last transaction of the request <code>Merchant</code>; if that merchant has no transaction, the response has <code>Success: false</code> and <code>ResponseText: "No Transactions Found"</code>.</td></tr>
           <tr><td class="field-name">WithReceiptImageData</td><td class="field-type">bool</td><td><span class="badge badge-o">O</span></td><td>Requests supplementary receipt image/signature data when generated. Receipt content is controlled by <code>ReceiptType</code>.</td></tr>
           <tr><td class="field-name">ReceiptType</td><td class="field-type">int</td><td><span class="badge badge-o">O</span></td><td>Receipt format. See <a class="doc-table-ref" href="#ref-req-02">Table REQ-02</a>.</td></tr>
           <tr><td class="field-name">PlainTextCharPerLine</td><td class="field-type">int</td><td><span class="badge badge-o">O</span></td><td>Plain-text receipt width.</td></tr>
@@ -2642,6 +2642,10 @@ Content-Length: 1
   "RRN": "789012",
   "ReceiptType": 1,
   "WithReceiptImageData": true
+}</code></pre></div>
+      <div class="code-block-wrap"><div class="code-block-label">Request Example (Last Transaction)</div><pre><code class="language-json">{
+  "Merchant": "01",
+  "ReceiptType": 1
 }</code></pre></div>
       <div class="code-block-wrap code-single"><div class="code-block-label">Response Example (Success)</div><pre><code class="language-json">{
   "SessionId": "{{sessionId}}",
@@ -3537,6 +3541,11 @@ Content-Length: 1
       <div class="timeline">
         <div class="timeline-item">
           <div class="timeline-dot latest"></div>
+          <div class="timeline-header"><span class="timeline-version">QA_1.3.36</span><span class="timeline-date">2026/12/04</span><span class="timeline-author">by Huy Nguyen</span></div>
+          <div class="timeline-notes"><span class="cl-badge changed"><span class="cl-badge-type">CHANGED</span>Reprint <code>RRN</code> is optional: without <code>RRN</code> or with <code>"RRN": ""</code>, the terminal reprints the receipt of the last transaction of the request <code>Merchant</code>.</span></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
           <div class="timeline-header"><span class="timeline-version">QA_1.3.35</span><span class="timeline-date">2026/12/02</span><span class="timeline-author">by Huy Nguyen</span></div>
           <div class="timeline-notes"><span class="cl-badge new"><span class="cl-badge-type">NEW</span>Health check with host logon: <code>GET /healthcheck?Merchant=&lt;id&gt;</code> performs a host logon for that merchant. A request without the <code>Merchant</code> parameter stays the basic health check.</span><span class="cl-badge new"><span class="cl-badge-type">NEW</span>Reversal (<code>TxnType</code> <code>"V"</code>): reverse the last purchase by its <code>RRN</code>, within the Reversal Maximum Age.</span><span class="cl-badge changed"><span class="cl-badge-type">CHANGED</span>Reject a request whose <code>AmtTip</code> is greater than the Max Tip % of <code>Amount</code> with <code>"Limit Exceeded"</code>.</span></div>
         </div>
